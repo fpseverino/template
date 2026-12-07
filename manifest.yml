@@ -79,7 +79,8 @@ files:
               - Databases+Vapor.swift
           - folder: Commands
             files:
-              - App+Configuration.swift
+              - file: App+Configuration.swift
+                dynamic: true
               - Serve.swift
               - Routes.swift
               - file: Migrate.swift
