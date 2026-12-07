@@ -1,6 +1,7 @@
 import Configuration
 import ConsoleLogger
-import Vapor
+{{#leaf}}import Leaf
+{{/leaf}}import Vapor
 
 /// Provides an `Application` instance configured with a `ConfigReader`
 /// and bootstraps the console logger.
@@ -15,6 +16,13 @@ var appWithConfigReader: Application {
             EnvironmentVariablesProvider(),
         ])
         ConsoleLogger.bootstrapWithConfigReader(config: config)
-        return try Application(configReader: config)
+        {{#leaf}}let environment = try Environment.detect(from: config)
+        return try Application(environment, configReader: config, services: makeServices(environment: environment)){{/leaf}}{{^leaf}}return try Application(configReader: config){{/leaf}}
     }
 }
+{{#leaf}}
+
+func makeServices(environment: Environment) -> Application.ServiceConfiguration {
+    .init(viewRenderer: .provided(LeafViewRenderer(environment: environment)))
+}
+{{/leaf}}
