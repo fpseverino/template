@@ -79,7 +79,7 @@ files:
               - Databases+Vapor.swift
           - folder: Commands
             files:
-              - appWithConfigReader.swift
+              - App+Configuration.swift
               - Serve.swift
               - Routes.swift
               - file: Migrate.swift
